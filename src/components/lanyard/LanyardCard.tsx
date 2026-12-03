@@ -1034,11 +1034,21 @@ function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void
   }, []);
 
   // Ensure dragging always releases cleanly even if pointer is released outside the card
+  // (or the browser cancels it, e.g. when a touch turns into a page scroll)
   useEffect(() => {
     const handleWindowPointerUp = () => setDragActive(false);
     window.addEventListener("pointerup", handleWindowPointerUp);
-    return () => window.removeEventListener("pointerup", handleWindowPointerUp);
+    window.addEventListener("pointercancel", handleWindowPointerUp);
+    return () => {
+      window.removeEventListener("pointerup", handleWindowPointerUp);
+      window.removeEventListener("pointercancel", handleWindowPointerUp);
+    };
   }, []);
+
+  // Touch has no hover: a tap toggles the flip and it stays put. Swipes are left to the
+  // browser so the page still scrolls when a finger starts on the badge.
+  const tapStart = useRef<{ x: number; y: number; t: number } | null>(null);
+  const isTouch = (e: any) => e.pointerType !== "mouse";
 
   // Smooth pendulum & drag sway
   const targetRotation = useRef({ x: 0, y: 0, z: 0 });
@@ -1104,11 +1114,15 @@ function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void
   // Handle pointer drag on static hit plane
   const handlePointerDown = (e: any) => {
     e.stopPropagation();
+    if (isTouch(e)) {
+      tapStart.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+      return;
+    }
     setDragActive(true);
   };
 
   const handlePointerMove = (e: any) => {
-    if (!dragActive || !meshRef.current) return;
+    if (isTouch(e) || !dragActive || !meshRef.current) return;
     const { x, y } = e.point;
     meshRef.current.position.x = x * 0.8;
     meshRef.current.position.y = y * 0.8;
@@ -1116,8 +1130,17 @@ function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void
     meshRef.current.rotation.x = y * 0.2;
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e: any) => {
     setDragActive(false);
+    if (!isTouch(e) || !tapStart.current) return;
+    const { x, y, t } = tapStart.current;
+    tapStart.current = null;
+    const isTap =
+      Math.hypot(e.clientX - x, e.clientY - y) < 12 && performance.now() - t < 500;
+    if (isTap) {
+      setFlipped((f) => !f);
+      onFlip();
+    }
   };
 
   return (
@@ -1125,12 +1148,14 @@ function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void
       {/* Static invisible hit plane: never rotates or shrinks edge-on, eliminating hover-flip flicker */}
       <mesh
         position={[0, -0.22, 0.25]}
-        onPointerEnter={() => {
+        onPointerEnter={(e) => {
+          if (isTouch(e)) return;
           setFlipped(true);
           onFlip();
         }}
-        onPointerLeave={() => {
+        onPointerLeave={(e) => {
           setDragActive(false);
+          if (isTouch(e)) return;
           setFlipped(false);
           onFlip();
         }}

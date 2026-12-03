@@ -140,17 +140,17 @@ export const dishes: Dish[] = [
     igCaption: "just one more plate… said every sushi night 🍣",
   },
   {
-    id: "hokkien-mee",
-    name: "Traditional Fried Hokkien Mee",
-    nativeName: "福建炒虾面",
-    favoriteSpot: "Redhill Food Centre",
+    id: "prawn-noodle",
+    name: "Prawn Noodle Soup",
+    nativeName: "虾面",
+    favoriteSpot: "Zhup Zhup",
     description:
-      "Yellow noodles and thick bee hoon stir-fried in rich prawn and pork stock, topped with prawns, squid, crispy lard, and sambal.",
+      "Yellow noodles and bee hoon in a rich, slow-simmered prawn broth, topped with big prawns, sliced pork, bean sprouts, and a spoonful of sambal.",
     tastingNote:
-      "Best with plenty of wok hei and a squeeze of calamansi lime right before eating.",
-    imageSrc: "/food-hokkien-mee.jpg",
+      "That deep, sweet prawn broth is the whole point — I always finish every last drop.",
+    imageSrc: "/food-prawn-noodle.jpg",
     baseLikes: 94,
-    igCaption: "wok hei + calamansi = perfection ✨",
+    igCaption: "slurping that prawn broth till the very last drop 🦐",
   },
   {
     id: "laksa",
