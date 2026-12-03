@@ -21,7 +21,7 @@ A warm, tactile, interactive personal portfolio built with Next.js 15 (React 19)
 - **Scroll & Motion**: Lenis, GSAP (`gsap`, `@gsap/react`, `ScrollTrigger`), Framer Motion
 - **Icons**: Lucide React
 - **Tests**: Vitest
-- **Deployment**: planned on Vercel, with the custom domain's DNS on Cloudflare (DNS-only records)
+- **Deployment**: planned on Vercel, with the custom domain's DNS on Cloudflare (DNS-only records). Also published as a static export (`output: "export"` → `out/`) to GitHub Pages at https://yehsweekhim.github.io by `.github/workflows/deploy.yml` on every push to `main`
 
 ## Project Layout
 - `src/content/` — everything the site says about Swee Khim (profile & links, journey, off-duty items, badge text). Edit copy here.
