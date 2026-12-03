@@ -40,6 +40,6 @@ All slide data (`polaroids`, `channels`, `dishes`) lives in [`src/content/offDut
    - Story column labelled `03 · Favourite Food • <native name>`, with a **go-to spot** link (pulsing red map pin → Google Maps search for the spot in Singapore):
      - `1/5`: *Hainanese Chicken Rice* (`海南鸡饭`) — Tong Fong Fatt, Ghim Moh Market
      - `2/5`: *Conveyor Belt Sushi* (`回転寿司`) — Sushiro
-     - `3/5`: *Traditional Fried Hokkien Mee* (`福建炒虾面`) — Redhill Food Centre
+     - `3/5`: *Prawn Noodle Soup* (`虾面`) — Zhup Zhup
      - `4/5`: *Katong Laksa* (`加东叻沙`) — Janggut Laksa, Queensway Shopping Centre
      - `5/5`: *Kaya Toast & Coffee* (`咖椰烤面包`) — Ya Kun Kaya Toast

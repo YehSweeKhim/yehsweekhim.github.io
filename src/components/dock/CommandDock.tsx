@@ -64,7 +64,7 @@ export default function CommandDock() {
         className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-300 max-w-[95vw] ${scrolled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"
           }`}
       >
-        <div className="relative flex items-center gap-1 p-1.5 rounded-full bg-white/95 backdrop-blur-2xl border border-[#eae5db] shadow-xl">
+        <div className="relative flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-white/95 backdrop-blur-2xl border border-[#eae5db] shadow-xl">
           {/* Tiny Mochi Bunny Trotting Slowly Along the Top Rim of the Dock */}
           <DockBunny active={scrolled && !isModalOpen} />
 
@@ -72,31 +72,31 @@ export default function CommandDock() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all cursor-pointer whitespace-nowrap"
           >
             <ArrowUp className="w-3.5 h-3.5 text-[#c87d65]" />
-            <span>Top</span>
+            <span className="hidden sm:inline">Top</span>
           </button>
 
-          <div className="w-[1px] h-4 bg-[#eae5db] mx-0.5" />
+          <div className="w-[1px] h-4 bg-[#eae5db] sm:mx-0.5 shrink-0" />
 
           <a
             href="#journey"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all"
+            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all whitespace-nowrap"
           >
-            <Briefcase className="w-3.5 h-3.5 text-[#c87d65]" />
+            <Briefcase className="hidden sm:block w-3.5 h-3.5 text-[#c87d65]" />
             <span>Journey</span>
           </a>
 
           <a
             href="#offduty"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all"
+            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all whitespace-nowrap"
           >
-            <Coffee className="w-3.5 h-3.5 text-[#c87d65]" />
+            <Coffee className="hidden sm:block w-3.5 h-3.5 text-[#c87d65]" />
             <span>Life &amp; Food</span>
           </a>
 
-          <div className="w-[1px] h-4 bg-[#eae5db] mx-0.5" />
+          <div className="w-[1px] h-4 bg-[#eae5db] sm:mx-0.5 shrink-0" />
 
           <PillButton
             onClick={() => setIsModalOpen(true)}
@@ -104,6 +104,7 @@ export default function CommandDock() {
             size="sm"
             title="Say Hello"
             aria-label="Open contact dialog"
+            className="whitespace-nowrap"
           >
             <Mail className="w-3.5 h-3.5 text-[#fdf6ef]" />
             <span>Say Hello</span>
