@@ -11,6 +11,7 @@ import {
   Linkedin,
   Github,
   Sparkles,
+  Layers,
   Briefcase,
   Send,
 } from "lucide-react";
@@ -61,6 +62,7 @@ export default function CommandDock() {
     <>
       {/* Floating Bottom Navigation Dock with Clear Text Labels */}
       <div
+        inert={!scrolled}
         className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-300 max-w-[95vw] ${scrolled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"
           }`}
       >
@@ -81,8 +83,16 @@ export default function CommandDock() {
           <div className="w-[1px] h-4 bg-[#eae5db] sm:mx-0.5 shrink-0" />
 
           <a
+            href="#projects"
+            className="inline-flex items-center gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-[11px] sm:text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all whitespace-nowrap"
+          >
+            <Layers className="hidden sm:block w-3.5 h-3.5 text-[#c87d65]" />
+            <span>Projects</span>
+          </a>
+
+          <a
             href="#journey"
-            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-[11px] sm:text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all whitespace-nowrap"
           >
             <Briefcase className="hidden sm:block w-3.5 h-3.5 text-[#c87d65]" />
             <span>Journey</span>
@@ -90,7 +100,7 @@ export default function CommandDock() {
 
           <a
             href="#offduty"
-            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-[11px] sm:text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all whitespace-nowrap"
           >
             <Coffee className="hidden sm:block w-3.5 h-3.5 text-[#c87d65]" />
             <span>Life &amp; Food</span>
@@ -104,7 +114,7 @@ export default function CommandDock() {
             size="sm"
             title="Say Hello"
             aria-label="Open contact dialog"
-            className="whitespace-nowrap"
+            className="whitespace-nowrap !px-2.5 sm:!px-3.5 !gap-1.5 sm:!gap-2 !text-xs sm:!text-[13px]"
           >
             <Mail className="w-3.5 h-3.5 text-[#fdf6ef]" />
             <span>Say Hello</span>

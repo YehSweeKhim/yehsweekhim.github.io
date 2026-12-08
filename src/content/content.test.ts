@@ -5,6 +5,7 @@ import { profile } from "./profile";
 import { milestones } from "./journey";
 import { polaroids, channels, dishes } from "./offDuty";
 import { badge } from "./badge";
+import { projects, resolveProjectLink } from "./projects";
 
 const PUBLIC_DIR = join(__dirname, "..", "..", "public");
 const WEB_IMAGE = /\.(jpe?g|png|webp|avif)$/i;
@@ -13,6 +14,7 @@ const imageSources = [
   ...polaroids.map((p) => p.imageSrc),
   ...channels.map((c) => c.imageSrc),
   ...dishes.map((d) => d.imageSrc),
+  ...projects.flatMap((p) => (p.imageSrc ? [p.imageSrc] : [])),
   badge.photoSrc,
 ];
 
@@ -40,6 +42,68 @@ describe("site content", () => {
     expect(uniqueIds(polaroids.map((p) => p.id))).toBe(true);
     expect(uniqueIds(channels.map((c) => c.id))).toBe(true);
     expect(uniqueIds(dishes.map((d) => d.id))).toBe(true);
+    expect(uniqueIds(projects.map((p) => p.id))).toBe(true);
+    expect(uniqueIds(projects.map((p) => p.num))).toBe(true);
+  });
+
+  it("gives every project valid copy and https links when present", () => {
+    for (const p of projects) {
+      expect(p.title.trim().length).toBeGreaterThan(0);
+      expect(p.title.endsWith(".")).toBe(false);
+      expect(p.summary.trim().length).toBeGreaterThan(0);
+      if (p.status === "live") {
+        expect(resolveProjectLink(p)).not.toBeNull();
+      }
+      if (p.repoUrl) {
+        const parsed = new URL(p.repoUrl);
+        expect(parsed.protocol).toBe("https:");
+        expect(parsed.pathname.replace(/\/$/, "").length).toBeGreaterThan(1);
+      }
+      if (p.liveUrl) {
+        const parsed = new URL(p.liveUrl);
+        expect(parsed.protocol).toBe("https:");
+      }
+    }
+  });
+
+  it("resolves project links with liveUrl precedence and null when unset", () => {
+    expect(resolveProjectLink({})).toBeNull();
+    expect(
+      resolveProjectLink({
+        liveUrl: "https://mahjong.sweekhim.com",
+        repoUrl: "https://github.com/YehSweeKhim/mahjong",
+      }),
+    ).toEqual({
+      href: "https://mahjong.sweekhim.com",
+      kind: "visit",
+    });
+  });
+
+  it("classifies GitHub vs non-GitHub project links by hostname", () => {
+    expect(
+      resolveProjectLink({ repoUrl: "https://github.com/YehSweeKhim/skills" }),
+    ).toEqual({
+      href: "https://github.com/YehSweeKhim/skills",
+      kind: "github",
+    });
+    expect(
+      resolveProjectLink({ repoUrl: "https://www.github.com/YehSweeKhim/skills" }),
+    ).toEqual({
+      href: "https://www.github.com/YehSweeKhim/skills",
+      kind: "github",
+    });
+    expect(
+      resolveProjectLink({ repoUrl: "https://gitlab.com/YehSweeKhim/skills" }),
+    ).toEqual({
+      href: "https://gitlab.com/YehSweeKhim/skills",
+      kind: "visit",
+    });
+    expect(
+      resolveProjectLink({ liveUrl: "https://github.com.evil.example/phish" }),
+    ).toEqual({
+      href: "https://github.com.evil.example/phish",
+      kind: "visit",
+    });
   });
 
   it("gives every milestone a summary, highlights and tags", () => {

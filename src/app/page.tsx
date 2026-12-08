@@ -1,6 +1,7 @@
 import React from "react";
 import HeroLanyard from "@/components/lanyard";
 import SmoothScrollProvider from "@/components/scroll/SmoothScrollProvider";
+import ProjectsSection from "@/components/projects/ProjectsSection";
 import CareerTimeline from "@/components/timeline/CareerTimeline";
 import OffDutySection from "@/components/offduty/OffDutySection";
 import CommandDock from "@/components/dock/CommandDock";
@@ -61,12 +62,20 @@ export default function Home() {
                 {/* Primary CTA + Social Links (Say Hello sits cleanly once in top-right Navbar) */}
                 <div className="flex flex-wrap items-center gap-3 pt-2 pointer-events-auto">
                   <PillButton
-                    href="#journey"
+                    href="#projects"
                     variant="butter"
                     size="md"
                   >
-                    <span>My Journey</span>
+                    <span>Projects</span>
                     <ArrowDown className="w-3.5 h-3.5 text-[#c87d65]" />
+                  </PillButton>
+
+                  <PillButton
+                    href="#journey"
+                    variant="secondary"
+                    size="md"
+                  >
+                    <span>My Journey</span>
                   </PillButton>
 
                   <span
@@ -112,13 +121,18 @@ export default function Home() {
             <BunnyRunner />
           </section>
 
-          {/* Section 2: My Journey (Minimum Full Viewport Height) */}
-          <div className="w-full min-h-screen bg-[#fdfcf9] border-t border-[#eae5db] flex flex-col justify-center">
+          {/* Section 2: Personal Projects (Compact 3-Up Direct-Link Shelf) */}
+          <div className="w-full bg-[#fffdf9] border-t border-[#e8dfd2] flex flex-col justify-center">
+            <ProjectsSection />
+          </div>
+
+          {/* Section 3: My Journey (Minimum Full Viewport Height) */}
+          <div className="w-full min-h-screen bg-[#f4eee4] border-t border-[#e5dacb] flex flex-col justify-center">
             <CareerTimeline />
           </div>
 
-          {/* Section 3: Life Outside of Work (Minimum Full Viewport Height + Fits 100vh Above Dock) */}
-          <div className="w-full min-h-screen bg-[#fbf8f2] border-t border-[#eae5db] flex flex-col">
+          {/* Section 4: Life Outside of Work (Minimum Full Viewport Height + Fits 100vh Above Dock) */}
+          <div className="w-full min-h-screen bg-[#fffdf9] border-t border-[#e5dacb] flex flex-col">
             <OffDutySection />
           </div>
 

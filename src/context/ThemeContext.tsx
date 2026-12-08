@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 
 export type ThemeId = "warm-beige" | "matcha-linen" | "editorial-slate" | "nocturne";
 
@@ -118,16 +119,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ theme: currentTheme, setThemeId: handleSetTheme }}>
-      <div
-        style={{
-          backgroundColor: currentTheme.bg,
-          color: currentTheme.textPrimary,
-          transition: "background-color 0.4s ease, color 0.4s ease",
-        }}
-        className="min-h-screen"
-      >
-        {children}
-      </div>
+      <MotionConfig reducedMotion="user">
+        <div
+          style={{
+            backgroundColor: currentTheme.bg,
+            color: currentTheme.textPrimary,
+            transition: "background-color 0.4s ease, color 0.4s ease",
+          }}
+          className="min-h-screen"
+        >
+          {children}
+        </div>
+      </MotionConfig>
     </ThemeContext.Provider>
   );
 }
