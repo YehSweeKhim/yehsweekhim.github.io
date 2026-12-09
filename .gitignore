@@ -39,3 +39,6 @@ next-env.d.ts
 /.agents/
 /.claude/
 skills-lock.json
+
+# local agent spec (kept locally, not shipped)
+/SPEC.md
