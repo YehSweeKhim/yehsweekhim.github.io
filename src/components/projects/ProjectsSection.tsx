@@ -108,7 +108,7 @@ export default function ProjectsSection() {
           </span>
         </h2>
 
-        <ScrollTextReveal compact text={projectsSectionCopy.intro} />
+        <ScrollTextReveal text={projectsSectionCopy.intro} />
       </div>
 
       {/* Compact 3-Column Project Shelf */}

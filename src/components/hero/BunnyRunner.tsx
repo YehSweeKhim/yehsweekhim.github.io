@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import { createVisibleLoop } from "@/lib/visibleLoop";
+import { bunnyKeyAction } from "@/lib/bunnyKeys";
 import {
   drawSprite,
   MINI_BUNNY_HOP_1 as BUNNY_HOP_1,
@@ -352,26 +353,23 @@ export default function BunnyRunner() {
     }
   }, []);
 
-  // Keyboard controls (never blocks page scrolling when scrolled down)
+  // Keyboard controls (never blocks focused controls, or scrolling once the game is out of view)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) {
-        return;
-      }
-
       const g = gameRef.current;
-      const nearTop = window.scrollY < 80;
+      const rect = containerRef.current?.getBoundingClientRect();
+      const action = bunnyKeyAction(e.code, {
+        onControl: Boolean(target?.closest?.("a, button, input, textarea, select")),
+        playing: g.status === "playing",
+        nearTop: window.scrollY < 80,
+        onScreen: Boolean(rect && rect.bottom > 0 && rect.top < window.innerHeight),
+      });
+      if (!action) return;
 
-      if (e.code === "Space" || e.code === "ArrowUp") {
-        if (g.status === "playing" || nearTop) {
-          e.preventDefault();
-          triggerHop();
-        }
-      } else if (e.code === "ArrowDown" && g.status === "playing") {
-        e.preventDefault();
-        g.isDucking = true;
-      }
+      e.preventDefault();
+      if (action === "hop") triggerHop();
+      else g.isDucking = true;
     };
 
     const handleKeyUp = (e: KeyboardEvent) => {

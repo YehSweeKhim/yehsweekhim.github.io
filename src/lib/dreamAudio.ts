@@ -142,8 +142,10 @@ class DreamAudioController {
   }
 
   toggle() {
+    // A click that arrives before the element is attached: attaching it already starts the song
+    const firstUse = !this.audio;
     this.init();
-    if (!this.audio) return;
+    if (!this.audio || firstUse) return;
 
     // If browser held back initial unmuted autoplay, first click on vinyl starts playing sound immediately
     if (this.audio.paused && this.desiredPlaying) {
@@ -178,25 +180,6 @@ class DreamAudioController {
     this.audio.currentTime = 0;
     this.emit();
   }
-
-  seekToRatio(ratio: number) {
-    this.init();
-    if (!this.audio) return;
-    const clamped = Math.max(0, Math.min(1, ratio));
-    const dur =
-      Number.isFinite(this.audio.duration) && this.audio.duration > 0
-        ? this.audio.duration
-        : 308.78;
-    this.audio.currentTime = clamped * dur;
-    this.emit();
-  }
 }
 
 export const dreamAudio = new DreamAudioController();
-
-export function formatAudioTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s < 10 ? "0" : ""}${s}`;
-}

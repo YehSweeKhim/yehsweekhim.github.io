@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
@@ -1015,6 +1016,7 @@ function FlipTrickleBackdrop({ flipTrigger }: { flipTrigger: number }) {
 
 function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void }) {
   const meshRef = useRef<THREE.Group>(null);
+  const reducedMotion = useReducedMotion();
   const [flipped, setFlipped] = useState(false);
   const [dragActive, setDragActive] = useState(false);
 
@@ -1031,6 +1033,8 @@ function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void
       backControllerRef.current = backBadge;
       setBackTexture(backBadge.texture);
     }
+    // Textures are built once, on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Ensure dragging always releases cleanly even if pointer is released outside the card
@@ -1080,8 +1084,8 @@ function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void
     if (!dragActive) {
       const time = state.clock.getElapsedTime();
       // gentle pendulum sway
-      const swayX = Math.sin(time * 1.5) * 0.04;
-      const swayZ = Math.cos(time * 1.2) * 0.03;
+      const swayX = reducedMotion ? 0 : Math.sin(time * 1.5) * 0.04;
+      const swayZ = reducedMotion ? 0 : Math.cos(time * 1.2) * 0.03;
 
       meshRef.current.rotation.x = THREE.MathUtils.damp(
         meshRef.current.rotation.x,

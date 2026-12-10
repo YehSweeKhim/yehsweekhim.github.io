@@ -1,5 +1,12 @@
 /** Career & education timeline shown in "My Journey" (newest first). */
 
+export const journeySectionCopy = {
+  badge: "2018 — Present",
+  heading: "My Journey",
+  headingAccent: "chapter by chapter",
+  intro: "A look at where I started, what I've built, and a few milestones along the way.",
+};
+
 export type MilestoneIcon = "work" | "award" | "education";
 
 export interface Milestone {

@@ -25,39 +25,22 @@ function Word({ children, progress, range }: WordProps) {
 
 interface ScrollTextRevealProps {
   text: string;
-  compact?: boolean;
-  className?: string;
 }
 
-export default function ScrollTextReveal({
-  text,
-  compact = false,
-  className = "",
-}: ScrollTextRevealProps) {
+export default function ScrollTextReveal({ text }: ScrollTextRevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: compact ? ["start 0.92", "end 0.72"] : ["start 0.88", "end 0.45"],
+    offset: ["start 0.92", "end 0.72"],
   });
 
   const words = text.split(" ");
 
   return (
-    <div
-      ref={containerRef}
-      className={
-        compact
-          ? `relative ${className}`
-          : `relative max-w-4xl mx-auto py-16 px-6 ${className}`
-      }
-    >
+    <div ref={containerRef} className="relative">
       <p
         style={{ textWrap: "balance" }}
-        className={
-          compact
-            ? "text-base sm:text-[1.15rem] font-medium tracking-tight leading-snug text-[#b8b0a2]"
-            : "text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-snug text-[#b8b0a2]"
-        }
+        className="text-base sm:text-[1.15rem] font-medium tracking-tight leading-snug text-[#b8b0a2]"
       >
         {words.map((word, i) => {
           const start = i / words.length;

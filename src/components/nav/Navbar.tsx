@@ -25,11 +25,13 @@ export default function Navbar() {
 
       <header className="fixed top-0 left-0 right-0 z-40 py-4 pointer-events-none">
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-end">
+          {/* inert: once faded out, the button can't be clicked or tabbed to */}
           <div
-            className={`pointer-events-auto transition-all duration-300 ${
+            inert={dockVisible}
+            className={`transition-all duration-300 ${
               dockVisible
                 ? "opacity-0 scale-95 pointer-events-none"
-                : "opacity-100 scale-100"
+                : "pointer-events-auto opacity-100 scale-100"
             }`}
           >
             <PillButton

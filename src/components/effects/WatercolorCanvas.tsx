@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { useTheme } from "@/context/ThemeContext";
 import { createVisibleLoop } from "@/lib/visibleLoop";
 
 // Under a 28px CSS blur, a 1/4-resolution canvas is visually identical but ~16x cheaper to paint,
@@ -20,9 +19,16 @@ interface Drop {
   wobble: number;
 }
 
+/** Terracotta, butter, sage and linen washes */
+const WASH_COLORS = [
+  "rgba(200, 125, 101, 0.17)",
+  "rgba(244, 224, 158, 0.24)",
+  "rgba(159, 168, 154, 0.15)",
+  "rgba(229, 220, 208, 0.24)",
+];
+
 export default function WatercolorCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -47,13 +53,13 @@ export default function WatercolorCanvas() {
 
     // Dynamic Watercolor Droplets & Ambient Bleeds
     const drops: Drop[] = [];
-    const colors = theme.watercolorColors;
+    const colors = WASH_COLORS;
 
     // Ambient floating watercolor blooms
     const ambientBlooms = [
       { x: width * 0.2, y: height * 0.3, radius: 240, color: colors[0], vx: 0.2, vy: 0.15 },
       { x: width * 0.8, y: height * 0.25, radius: 280, color: colors[1], vx: -0.15, vy: 0.2 },
-      { x: width * 0.5, y: height * 0.75, radius: 320, color: colors[2] || colors[0], vx: 0.1, vy: -0.15 },
+      { x: width * 0.5, y: height * 0.75, radius: 320, color: colors[2], vx: 0.1, vy: -0.15 },
     ];
 
     // Spawn a watercolor splash at (x, y)
@@ -181,7 +187,7 @@ export default function WatercolorCanvas() {
       window.removeEventListener("pointermove", handlePointerMove);
       loop.destroy();
     };
-  }, [theme]);
+  }, []);
 
   return (
     <canvas

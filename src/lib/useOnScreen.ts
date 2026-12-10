@@ -1,7 +1,33 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
-import { browserLoopEnv } from "./visibleLoop";
+import { browserLoopEnv, type VisibleLoopEnv } from "./visibleLoop";
+
+type VisibilityEnv = Pick<VisibleLoopEnv, "observe" | "isPageHidden" | "onPageVisibility">;
+
+/** Calls `onChange` as the element's on-screen state changes; returns an unsubscribe function. */
+export function watchOnScreen(
+  env: VisibilityEnv,
+  el: Element,
+  rootMargin: string,
+  onChange: (onScreen: boolean) => void,
+): () => void {
+  let inView = false;
+  const update = () => onChange(inView && !env.isPageHidden());
+  const unobserve = env.observe(
+    el,
+    (visible) => {
+      inView = visible;
+      update();
+    },
+    rootMargin,
+  );
+  const offPage = env.onPageVisibility(update);
+  return () => {
+    unobserve();
+    offPage();
+  };
+}
 
 /**
  * True while `ref`'s element is near the viewport AND the page is visible.
@@ -14,22 +40,7 @@ export function useOnScreen(ref: RefObject<Element | null>, rootMargin = "120px"
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const env = browserLoopEnv();
-    let inView = false;
-    const update = () => setOnScreen(inView && !env.isPageHidden());
-    const unobserve = env.observe(
-      el,
-      (visible) => {
-        inView = visible;
-        update();
-      },
-      rootMargin
-    );
-    const offPage = env.onPageVisibility(update);
-    return () => {
-      unobserve();
-      offPage();
-    };
+    return watchOnScreen(browserLoopEnv(), el, rootMargin, setOnScreen);
   }, [ref, rootMargin]);
 
   return onScreen;

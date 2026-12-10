@@ -2,7 +2,6 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
@@ -11,15 +10,6 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        apple: {
-          dark: "#000000",
-          card: "#161617",
-          subtle: "#1d1d1f",
-          border: "#424245",
-          gray: "#86868b",
-          light: "#f5f5f7",
-          blue: "#2997ff",
-        },
       },
       fontFamily: {
         sans: [
@@ -41,16 +31,6 @@ const config: Config = {
       },
       backdropBlur: {
         xs: "4px",
-      },
-      animation: {
-        "pulse-subtle": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "float": "float 6s ease-in-out infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
       },
     },
   },

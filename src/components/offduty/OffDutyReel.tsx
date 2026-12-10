@@ -6,12 +6,7 @@ import ScrollTextReveal from "@/components/scroll/ScrollTextReveal";
 import PolaroidStack from "./PolaroidStack";
 import RetroDramaTv from "./RetroDramaTv";
 import WatercolorFoodGallery from "./WatercolorFoodGallery";
-
-const SLIDES = [
-  { id: "snapshots", num: "01", label: "Snapshots" },
-  { id: "dramas", num: "02", label: "Dramas" },
-  { id: "food", num: "03", label: "Favourite Food" },
-];
+import { offDutySectionCopy, reelSlides } from "@/content/offDuty";
 
 export default function OffDutyReel() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -19,7 +14,7 @@ export default function OffDutyReel() {
   const [activeIdx, setActiveIdx] = useState(0);
 
   const centerSlide = useCallback((idx: number) => {
-    const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+    const clamped = Math.max(0, Math.min(reelSlides.length - 1, idx));
     const track = trackRef.current;
     const el = slideRefs.current[clamped];
     if (!track || !el) return;
@@ -83,21 +78,17 @@ export default function OffDutyReel() {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#fbf4dc] border border-[#eadba8] text-xs font-semibold text-[#5c481d]">
             <Coffee className="w-3.5 h-3.5 text-[#c87d65]" />
-            <span>Off-Duty &amp; Personal Favourites</span>
+            <span>{offDutySectionCopy.badge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1d1d1f] font-display-sans">
-            Life Outside{" "}
+            {offDutySectionCopy.heading}{" "}
             <span className="font-editorial-serif italic font-medium text-[#c87d65]">
-              of work
+              {offDutySectionCopy.headingAccent}
             </span>
           </h2>
 
-          <ScrollTextReveal
-            compact
-            // className="max-w-3xl"
-            text="When I'm not building software, you'll probably find me exploring somewhere new, watching a good drama, getting active or looking for my next favourite food spot."
-          />
+          <ScrollTextReveal text={offDutySectionCopy.intro} />
         </div>
       </div>
 
@@ -113,7 +104,7 @@ export default function OffDutyReel() {
           }}
           className="w-full overflow-x-auto overscroll-contain snap-x snap-mandatory no-scrollbar flex items-center gap-6 sm:gap-8 lg:gap-10 py-1.5 scroll-smooth"
         >
-          {SLIDES.map((s, idx) => {
+          {reelSlides.map((s, idx) => {
             const isActive = idx === activeIdx;
             return (
               <div
@@ -153,7 +144,7 @@ export default function OffDutyReel() {
           </button>
         )}
 
-        {activeIdx < SLIDES.length - 1 && (
+        {activeIdx < reelSlides.length - 1 && (
           <button
             type="button"
             onClick={() => centerSlide(activeIdx + 1)}
@@ -167,7 +158,7 @@ export default function OffDutyReel() {
 
       {/* 3. Subtle Centered 3-Line Progress Indicator Underneath */}
       <div className="mt-2 flex items-center justify-center gap-3">
-        {SLIDES.map((s, idx) => {
+        {reelSlides.map((s, idx) => {
           const active = idx === activeIdx;
           return (
             <button

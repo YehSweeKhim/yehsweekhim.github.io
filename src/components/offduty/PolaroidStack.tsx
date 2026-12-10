@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { polaroids } from "@/content/offDuty";
+import { polaroids, snapshotsCopy } from "@/content/offDuty";
 
 export default function PolaroidStack() {
-  const [order, setOrder] = useState<number[]>([0, 1, 2, 3, 4]);
+  const [order, setOrder] = useState(() => polaroids.map((_, i) => i));
   const [hovered, setHovered] = useState(false);
 
   const sendFrontToBack = () => {
@@ -128,12 +128,12 @@ export default function PolaroidStack() {
       <div className="md:col-span-5 space-y-3.5 text-left">
         <div className="space-y-1.5">
           <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#c87d65] block">
-            01 · Exploring &amp; Play
+            {snapshotsCopy.kicker}
           </span>
           <h3 className="font-display-sans text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1d1d1f]">
-            Snapshots{" "}
+            {snapshotsCopy.heading}{" "}
             <span className="font-editorial-serif italic font-medium text-[#c87d65]">
-              off the clock
+              {snapshotsCopy.headingAccent}
             </span>
           </h3>
         </div>

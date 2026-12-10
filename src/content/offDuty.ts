@@ -1,8 +1,32 @@
 /** "Life Outside of work" content: polaroid snapshots, drama channels and favourite food. */
 
+export const offDutySectionCopy = {
+  badge: "Off-Duty & Personal Favourites",
+  heading: "Life Outside",
+  headingAccent: "of work",
+  intro:
+    "When I'm not building software, you'll probably find me exploring somewhere new, watching a good drama, getting active or looking for my next favourite food spot.",
+};
+
+/** The three slides of the horizontal reel, in order. */
+export const reelSlides = [
+  { id: "snapshots", label: "Snapshots" },
+  { id: "dramas", label: "Dramas" },
+  { id: "food", label: "Favourite Food" },
+] as const;
+
+export const snapshotsCopy = {
+  kicker: "01 · Exploring & Play",
+  heading: "Snapshots",
+  headingAccent: "off the clock",
+};
+
+export const dramasCopy = {
+  kicker: "02 · Unwinding at Night",
+};
+
 export interface PolaroidItem {
   id: string;
-  tag: string;
   caption: string;
   subnote: string;
   tilt: number;
@@ -15,7 +39,6 @@ export interface PolaroidItem {
 export const polaroids: PolaroidItem[] = [
   {
     id: "me",
-    tag: "01 · OFF DUTY",
     caption: "Me, off the clock",
     subnote: "Always up for a little adventure, a new activity, or a slow day at a cosy café.",
     tilt: -2.6,
@@ -24,7 +47,6 @@ export const polaroids: PolaroidItem[] = [
   },
   {
     id: "cities",
-    tag: "02 · EXPLORING",
     caption: "Wandering new cities",
     subnote: "Love travelling somewhere new, exploring the city, checking out local food spots and discovering little hidden gems.",
     tilt: -3.5,
@@ -33,7 +55,6 @@ export const polaroids: PolaroidItem[] = [
   },
   {
     id: "cafes",
-    tag: "03 · COFFEE STOPS",
     caption: "Slow café mornings",
     subnote: "A cosy café, an iced % Arabica and nowhere in particular to rush off to.",
     tilt: 2.8,
@@ -42,7 +63,6 @@ export const polaroids: PolaroidItem[] = [
   },
   {
     id: "pingpong",
-    tag: "04 · ACTIVE PLAY",
     caption: "Weekend table tennis",
     subnote: "Quick rallies, friendly matches, and trying out new sports with friends.",
     tilt: -2.2,
@@ -51,7 +71,6 @@ export const polaroids: PolaroidItem[] = [
   },
   {
     id: "runs",
-    tag: "05 · OUTDOORS",
     caption: "Easy evening runs",
     subnote: "Evening runs along the waterfront, catching the breeze and enjoying a little time outdoors.",
     tilt: 3.4,
@@ -63,6 +82,8 @@ export interface Channel {
   num: string;
   id: "crime" | "romance" | "comedy";
   genre: string;
+  /** Italic second half of the heading, after the first word of `genre` */
+  headingAccent: string;
   subtitle: string;
   note: string;
   dialAngle: number;
@@ -75,6 +96,7 @@ export const channels: Channel[] = [
     num: "01",
     id: "crime",
     genre: "Crime & Mystery",
+    headingAccent: "& mystery",
     subtitle: "“Wait… it was them the whole time?!”",
     note: "I love a sharp crime thriller with clever clues and twists you don't see coming.",
     dialAngle: -38,
@@ -84,6 +106,7 @@ export const channels: Channel[] = [
     num: "02",
     id: "romance",
     genre: "Rom-Coms",
+    headingAccent: "dramas",
     subtitle: "“Just one more episode before sleep…”",
     note: "Lighthearted romance dramas are my favourite comfort watch after a busy week.",
     dialAngle: 25,
@@ -93,6 +116,7 @@ export const channels: Channel[] = [
     num: "03",
     id: "comedy",
     genre: "Anything Funny",
+    headingAccent: "funny",
     subtitle: "“Just what I need after a long day 😂”",
     note: "Whether it's stand-up comedy, dry humour or silly jokes, if it makes me laugh, I'm watching.",
     dialAngle: 92,

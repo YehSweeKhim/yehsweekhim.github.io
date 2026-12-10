@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { channels } from "@/content/offDuty";
+import { channels, dramasCopy } from "@/content/offDuty";
 import { usePreloadImages } from "@/lib/usePreloadImages";
 
 const CHANNEL_IMAGES = channels.map((c) => c.imageSrc);
@@ -176,16 +176,12 @@ export default function RetroDramaTv() {
       <div className="md:col-span-5 space-y-3.5 text-left">
         <div className="space-y-1.5">
           <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#c87d65] block">
-            02 · Unwinding at Night • CH {current.num}
+            {dramasCopy.kicker} • CH {current.num}
           </span>
           <h3 className="font-display-sans text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1d1d1f]">
             {current.genre.split(" ")[0]}{" "}
             <span className="font-editorial-serif italic font-medium text-[#c87d65]">
-              {current.id === "crime"
-                ? "& mystery"
-                : current.id === "romance"
-                  ? "dramas"
-                  : "funny"}
+              {current.headingAccent}
             </span>
           </h3>
         </div>

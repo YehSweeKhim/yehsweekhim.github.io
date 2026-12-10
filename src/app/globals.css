@@ -35,73 +35,30 @@ body {
   background: #bab4a8;
 }
 
-/* Glassmorphism helpers for Warm Beige Light Theme */
-.apple-glass {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
-}
-
-.apple-glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid #eae5db;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
-}
-
-.apple-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.apple-card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.07);
-  border-color: #d8d2c5;
-}
-
 /* Expressive Editorial Hero Typography */
 .font-display-sans {
-  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
 }
 
 .font-editorial-serif {
-  font-family: "Fraunces", "New York", Georgia, serif;
+  font-family: var(--font-serif), "New York", Georgia, serif;
   font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
 /* Handwritten marker font for polaroid margin captions */
 .font-handwritten {
-  font-family: "Kalam", "Bradley Hand", "Segoe Print", cursive;
+  font-family: var(--font-handwritten), "Bradley Hand", "Segoe Print", cursive;
 }
 
 /* Playful rounded font for the playlist pill */
 .font-playful {
-  font-family: "Fredoka", "Nunito", ui-rounded, "SF Pro Rounded", sans-serif;
+  font-family: var(--font-playful), "Nunito", ui-rounded, "SF Pro Rounded", sans-serif;
   letter-spacing: 0.01em;
 }
 
 /* Expressive retro-vinyl script display font for the record label */
 .font-vinyl {
-  font-family: "Shrikhand", "Fraunces", cursive;
-}
-
-@keyframes vinyl-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-vinyl-idle {
-  animation: vinyl-spin 11s linear infinite;
-}
-
-.animate-vinyl-play {
-  animation: vinyl-spin 2.2s linear infinite;
+  font-family: var(--font-vinyl), var(--font-serif), cursive;
 }
 
 /* Hide native scrollbar on horizontal interactive reels */

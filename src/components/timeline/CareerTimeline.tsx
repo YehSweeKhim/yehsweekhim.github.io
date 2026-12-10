@@ -13,7 +13,7 @@ import {
   MapPin,
 } from "lucide-react";
 import ScrollTextReveal from "@/components/scroll/ScrollTextReveal";
-import { milestones, type MilestoneIcon } from "@/content/journey";
+import { milestones, type MilestoneIcon, journeySectionCopy } from "@/content/journey";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -143,20 +143,17 @@ export default function CareerTimeline() {
       <div className="mb-4 space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fbf4dc] border border-[#eadba8] text-xs font-semibold text-[#5c481d]">
           <Calendar className="w-3.5 h-3.5 text-[#c87d65]" />
-          <span>2018 — Present</span>
+          <span>{journeySectionCopy.badge}</span>
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1d1d1f] font-display-sans">
-          My Journey{" "}
+          {journeySectionCopy.heading}{" "}
           <span className="font-editorial-serif italic font-medium text-[#c87d65]">
-            chapter by chapter
+            {journeySectionCopy.headingAccent}
           </span>
         </h2>
 
-        <ScrollTextReveal
-          compact
-          text="A look at where I started, what I've built, and a few milestones along the way."
-        />
+        <ScrollTextReveal text={journeySectionCopy.intro} />
       </div>
 
       {/* GSAP Scrubbed Timeline Track (Fixed Card Heights = Zero Layout Jump) */}

@@ -202,6 +202,7 @@ export default function HeroRoamingBunny() {
     canvas.style.height = `${SPRITE_H}px`;
 
     let headlineContour: HeadlineContour | null = null;
+    let unmeasurableWidth = -1;
     const refreshContour = () => {
       const el = document.querySelector('[data-bunny-perch="headline"]') as HTMLElement | null;
       if (el) headlineContour = buildHeadlineContour(el);
@@ -321,11 +322,11 @@ export default function HeroRoamingBunny() {
 
       if (activePerch === "headline") {
         const clampedP = Math.max(0, Math.min(1, p));
-        if (
-          !headlineContour ||
-          Math.abs(headlineContour.width - r.width) > 4
-        ) {
+        // A wrapped headline has no contour, so only retry once its width changes
+        const stale = !headlineContour || Math.abs(headlineContour.width - r.width) > 4;
+        if (stale && Math.abs(unmeasurableWidth - r.width) > 4) {
           headlineContour = buildHeadlineContour(target);
+          unmeasurableWidth = headlineContour ? -1 : r.width;
         }
 
         let vinylClearX = relLeft + 10;
