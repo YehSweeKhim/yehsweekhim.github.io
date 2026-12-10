@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { profile } from "./profile";
 import { milestones } from "./journey";
@@ -23,6 +23,22 @@ const imageSources = [
   coffee.fullSrc,
 ];
 
+const publicJpegs = readdirSync(PUBLIC_DIR, { recursive: true, encoding: "utf8" }).filter((f) =>
+  /\.jpe?g$/i.test(f),
+);
+
+/** True when the JPEG's EXIF block points to a GPS section (tag 0x8825). */
+function hasGpsExif(file: Buffer) {
+  const exif = file.indexOf("Exif\0\0", 0, "latin1");
+  if (exif === -1) return false;
+  const tiff = file.subarray(exif + 6);
+  const little = tiff.toString("latin1", 0, 2) === "II";
+  const u16 = (at: number) => (little ? tiff.readUInt16LE(at) : tiff.readUInt16BE(at));
+  const u32 = (at: number) => (little ? tiff.readUInt32LE(at) : tiff.readUInt32BE(at));
+  const ifd = u32(4);
+  return Array.from({ length: u16(ifd) }, (_, i) => u16(ifd + 2 + i * 12)).includes(0x8825);
+}
+
 const uniqueIds = (ids: string[]) => new Set(ids).size === ids.length;
 
 describe("site content", () => {
@@ -34,6 +50,10 @@ describe("site content", () => {
     expect(src.startsWith("/")).toBe(true);
     expect(src).toMatch(WEB_IMAGE);
     expect(existsSync(join(PUBLIC_DIR, src))).toBe(true);
+  });
+
+  it.each(publicJpegs)("public/%s does not reveal where it was taken", (file) => {
+    expect(hasGpsExif(readFileSync(join(PUBLIC_DIR, file)))).toBe(false);
   });
 
   it.each(Object.entries(profile.socials))("%s link is https and points at a profile, not a homepage", (_, url) => {
