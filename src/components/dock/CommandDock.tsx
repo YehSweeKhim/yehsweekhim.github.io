@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import {
   Mail,
   Coffee,
-  ArrowUp,
   X,
   Copy,
   Check,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react";
 import PillButton from "@/components/ui/PillButton";
 import DockBunny from "./DockBunny";
+import DockCoffee from "./DockCoffee";
 import { profile } from "@/content/profile";
 
 export default function CommandDock() {
@@ -66,7 +66,7 @@ export default function CommandDock() {
         className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-300 max-w-[95vw] ${scrolled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"
           }`}
       >
-        <div className="relative flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-white/95 backdrop-blur-2xl border border-[#eae5db] shadow-xl">
+        <div className="relative flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-white border border-[#eae5db] shadow-xl">
           {/* Tiny Mochi Bunny Trotting Slowly Along the Top Rim of the Dock */}
           <DockBunny active={scrolled && !isModalOpen} />
 
@@ -74,13 +74,13 @@ export default function CommandDock() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2.5 px-1 sm:pl-1.5 sm:pr-3 py-1.5 rounded-full hover:bg-[#fbf4dc] text-xs font-semibold text-[#5c5248] hover:text-[#332d29] transition-all cursor-pointer whitespace-nowrap"
           >
-            <ArrowUp className="w-3.5 h-3.5 text-[#c87d65]" />
+            <DockCoffee />
             <span className="hidden sm:inline">Top</span>
           </button>
 
-          <div className="w-[1px] h-4 bg-[#eae5db] sm:mx-0.5 shrink-0" />
+          <div className="w-[1px] h-4 bg-[#eae5db] mx-px sm:mx-2 shrink-0" />
 
           <a
             href="#projects"
@@ -106,7 +106,8 @@ export default function CommandDock() {
             <span>Life &amp; Food</span>
           </a>
 
-          <div className="w-[1px] h-4 bg-[#eae5db] sm:mx-0.5 shrink-0" />
+          {/* Extra space on the right: the filled button reads closer than the text links do */}
+          <div className="w-[1px] h-4 bg-[#eae5db] ml-px mr-1 sm:ml-2 sm:mr-4 shrink-0" />
 
           <PillButton
             onClick={() => setIsModalOpen(true)}
@@ -114,10 +115,11 @@ export default function CommandDock() {
             size="sm"
             title="Say Hello"
             aria-label="Open contact dialog"
-            className="whitespace-nowrap !px-2.5 sm:!px-3.5 !gap-1.5 sm:!gap-2 !text-xs sm:!text-[13px]"
+            className="whitespace-nowrap !px-2 sm:!px-3.5 !gap-1.5 sm:!gap-2 !text-xs sm:!text-[13px]"
           >
             <Mail className="w-3.5 h-3.5 text-[#fdf6ef]" />
-            <span>Say Hello</span>
+            {/* Icon only below 360px, where the label doesn't fit in the dock */}
+            <span className="hidden min-[360px]:inline">Say Hello</span>
           </PillButton>
         </div>
       </div>

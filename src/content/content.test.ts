@@ -5,6 +5,7 @@ import { profile } from "./profile";
 import { milestones } from "./journey";
 import { polaroids, channels, dishes } from "./offDuty";
 import { badge } from "./badge";
+import { coffee } from "./coffee";
 import { song } from "./music";
 import { projects, resolveProjectLink } from "./projects";
 
@@ -18,12 +19,14 @@ const imageSources = [
   ...projects.flatMap((p) => (p.imageSrc ? [p.imageSrc] : [])),
   badge.photoSrc,
   profile.avatarSrc,
+  coffee.emptySrc,
+  coffee.fullSrc,
 ];
 
 const uniqueIds = (ids: string[]) => new Set(ids).size === ids.length;
 
 describe("site content", () => {
-  it.each([song.src])("%s exists in public/", (src) => {
+  it.each([coffee.pourSrc, coffee.burstSrc, song.src])("%s exists in public/", (src) => {
     expect(existsSync(join(PUBLIC_DIR, src))).toBe(true);
   });
 
