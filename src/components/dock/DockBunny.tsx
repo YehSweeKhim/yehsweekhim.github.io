@@ -32,6 +32,8 @@ export default function DockBunny({ active }: { active: boolean }) {
 
   useEffect(() => {
     if (!active) {
+      // Hide the bubble as soon as the dock goes away
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setBubbleText(null);
       return;
     }

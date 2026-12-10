@@ -345,6 +345,8 @@ export default function BunnyRunner() {
         const parsed = parseInt(saved, 10);
         if (!Number.isNaN(parsed) && parsed > 0) {
           gameRef.current.highScore = parsed;
+          // localStorage only exists in the browser, so the saved score is read after mount
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setHighScore(parsed);
         }
       }

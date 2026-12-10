@@ -1,16 +1,13 @@
-import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
 
-const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
-
-const eslintConfig = [
-  { ignores: ["node_modules/**", ".next/**", "out/**", "next-env.d.ts", "assets-originals/**"] },
-  ...compat.extends("next/core-web-vitals"),
+export default defineConfig([
+  ...nextVitals,
   {
     rules: {
       // The static export has no image optimisation server, so plain <img> is intended
       "@next/next/no-img-element": "off",
     },
   },
-];
-
-export default eslintConfig;
+  globalIgnores(["node_modules/**", ".next/**", "out/**", "next-env.d.ts"]),
+]);

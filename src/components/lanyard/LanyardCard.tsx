@@ -1027,6 +1027,8 @@ function CardMesh({ onFlip, onReady }: { onFlip: () => void; onReady: () => void
 
   useEffect(() => {
     // Wait one frame after the photo is drawn so the texture upload has been rendered before fading in
+    // The textures are drawn on a canvas, which only exists in the browser
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFrontTexture(createLightBadgeTexture(false, () => requestAnimationFrame(onReady)));
     const backBadge = createAnimatedBackBadge();
     if (backBadge) {
