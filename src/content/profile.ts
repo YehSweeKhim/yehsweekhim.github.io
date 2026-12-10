@@ -6,6 +6,8 @@ export interface Profile {
   initials: string;
   role: string;
   location: string;
+  /** Watercolor portrait used on the food posts and the contact dialog */
+  avatarSrc: string;
   timezone: string;
   email: string;
   socials: {
@@ -30,6 +32,7 @@ export const profile: Profile = {
   initials: "YSK",
   role: "Full-Stack Software Engineer",
   location: "Singapore",
+  avatarSrc: "/profile/avatar-watercolor.jpg",
   timezone: "GMT+8",
   email: "sweekhim996@gmail.com",
   socials: {

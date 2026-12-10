@@ -84,7 +84,7 @@ export default function WatercolorFoodGallery() {
             <div className="px-3.5 py-2 flex items-center justify-between border-b border-[#f0e9dd]">
               <div className="flex items-center gap-2 min-w-0">
                 <img
-                  src="/avatar-watercolor.jpg"
+                  src={profile.avatarSrc}
                   loading="lazy"
                   decoding="async"
                   alt={profile.firstName}

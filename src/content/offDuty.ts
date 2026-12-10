@@ -19,7 +19,7 @@ export const polaroids: PolaroidItem[] = [
     caption: "Me, off the clock",
     subnote: "Always up for a little adventure, a new activity, or a slow day at a cosy café.",
     tilt: -2.6,
-    imageSrc: "/polaroid-me.jpg",
+    imageSrc: "/polaroids/me.jpg",
     focus: "50% 40%",
   },
   {
@@ -28,7 +28,7 @@ export const polaroids: PolaroidItem[] = [
     caption: "Wandering new cities",
     subnote: "Love travelling somewhere new, exploring the city, checking out local food spots and discovering little hidden gems.",
     tilt: -3.5,
-    imageSrc: "/polaroid-cities.jpg",
+    imageSrc: "/polaroids/cities.jpg",
     focus: "50% 74%",
   },
   {
@@ -37,7 +37,7 @@ export const polaroids: PolaroidItem[] = [
     caption: "Slow café mornings",
     subnote: "A cosy café, an iced % Arabica and nowhere in particular to rush off to.",
     tilt: 2.8,
-    imageSrc: "/polaroid-coffee.jpg",
+    imageSrc: "/polaroids/coffee.jpg",
     focus: "50% 78%",
   },
   {
@@ -46,7 +46,7 @@ export const polaroids: PolaroidItem[] = [
     caption: "Weekend table tennis",
     subnote: "Quick rallies, friendly matches, and trying out new sports with friends.",
     tilt: -2.2,
-    imageSrc: "/polaroid-pingpong.jpg",
+    imageSrc: "/polaroids/pingpong.jpg",
     focus: "45% 62%",
   },
   {
@@ -55,7 +55,7 @@ export const polaroids: PolaroidItem[] = [
     caption: "Easy evening runs",
     subnote: "Evening runs along the waterfront, catching the breeze and enjoying a little time outdoors.",
     tilt: 3.4,
-    imageSrc: "/polaroid-runs.jpg",
+    imageSrc: "/polaroids/runs.jpg",
   },
 ];
 
@@ -78,7 +78,7 @@ export const channels: Channel[] = [
     subtitle: "“Wait… it was them the whole time?!”",
     note: "I love a sharp crime thriller with clever clues and twists you don't see coming.",
     dialAngle: -38,
-    imageSrc: "/tv-crime.jpg",
+    imageSrc: "/tv/crime.jpg",
   },
   {
     num: "02",
@@ -87,7 +87,7 @@ export const channels: Channel[] = [
     subtitle: "“Just one more episode before sleep…”",
     note: "Lighthearted romance dramas are my favourite comfort watch after a busy week.",
     dialAngle: 25,
-    imageSrc: "/tv-romance.jpg",
+    imageSrc: "/tv/romance.jpg",
   },
   {
     num: "03",
@@ -96,7 +96,7 @@ export const channels: Channel[] = [
     subtitle: "“Just what I need after a long day 😂”",
     note: "Whether it's stand-up comedy, dry humour or silly jokes, if it makes me laugh, I'm watching.",
     dialAngle: 92,
-    imageSrc: "/tv-comedy.jpg",
+    imageSrc: "/tv/comedy.jpg",
     cropMargin: true,
   },
 ];
@@ -123,7 +123,7 @@ export const dishes: Dish[] = [
       "Poached chicken over fragrant ginger-pandan rice, served with scallion-ginger oil, sliced cucumbers, and tangy chili sauce.",
     tastingNote:
       "Still my go-to comfort meal — good rice and chili make all the difference.",
-    imageSrc: "/food-chicken-rice.jpg",
+    imageSrc: "/food/chicken-rice.jpg",
     baseLikes: 128,
     igCaption: "never saying no to good chicken rice 🍗",
   },
@@ -135,7 +135,7 @@ export const dishes: Dish[] = [
     description:
       "Nigiri, gunkan, and seasonal specials gliding past on the conveyor belt, with fresh plates ordered straight from the tablet.",
     tastingNote: "Always one more plate than I planned for.",
-    imageSrc: "/food-sushi.jpg",
+    imageSrc: "/food/sushi.jpg",
     baseLikes: 121,
     igCaption: "just one more plate… said every sushi night 🍣",
   },
@@ -148,7 +148,7 @@ export const dishes: Dish[] = [
       "Yellow noodles and bee hoon in a rich, slow-simmered prawn broth, topped with big prawns, sliced pork, bean sprouts, and a spoonful of sambal.",
     tastingNote:
       "That deep, sweet prawn broth is the whole point — I always finish every last drop.",
-    imageSrc: "/food-prawn-noodle.jpg",
+    imageSrc: "/food/prawn-noodle.jpg",
     baseLikes: 94,
     igCaption: "slurping that prawn broth till the very last drop 🦐",
   },
@@ -160,7 +160,7 @@ export const dishes: Dish[] = [
     description:
       "Short rice noodles in a spicy coconut shrimp broth, topped with prawns, fishcake, cockles, and chopped laksa leaves.",
     tastingNote: "Rich, spicy, and easy to eat with just a spoon.",
-    imageSrc: "/food-laksa.jpg",
+    imageSrc: "/food/laksa.jpg",
     baseLikes: 112,
     igCaption: "rich coconut broth, spoon-only kind of day 🥥",
   },
@@ -173,7 +173,7 @@ export const dishes: Dish[] = [
       "Crisp toasted bread with pandan kaya and cold salted butter, served with soft-boiled eggs and coffee.",
     tastingNote:
       "Nothing beats warm toast, cold butter, and a cup of coffee in the morning.",
-    imageSrc: "/food-kaya-toast.jpg",
+    imageSrc: "/food/kaya-toast.jpg",
     baseLikes: 146,
     igCaption: "morning ritual: warm toast, cold butter & coffee ☕",
   },

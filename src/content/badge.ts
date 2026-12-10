@@ -2,7 +2,7 @@
 import { profile } from "./profile";
 
 export const badge = {
-  photoSrc: "/me.jpg",
+  photoSrc: "/profile/me.jpg",
   front: {
     initials: profile.initials,
     name: profile.name.toUpperCase(),

@@ -4,7 +4,7 @@ Terms used in this codebase.
 
 **Content module** (`src/content/`): the single source of truth for site copy, links, images and project status. Components import from it.
 
-**Corner Vinyl Player** (`CornerVinylPlayer.tsx`, `dreamAudio.ts`): the top-left turntable that plays `/dream.m4a`. Its centre label doubles as a path for the Hero mini bunny.
+**Corner Vinyl Player** (`CornerVinylPlayer.tsx`, `dreamAudio.ts`): the top-left turntable that plays `/audio/dream.m4a`. Its centre label doubles as a path for the Hero mini bunny.
 
 **Interactive 3D Lanyard** (`LanyardCard.tsx`): the swinging ID badge in the Hero. Photo on the front, notes and watercolor illustrations on the flip side. Text and photo come from `badge.ts`.
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { dreamAudio, DreamAudioState } from "@/lib/dreamAudio";
+import { song } from "@/content/music";
 import { createVisibleLoop, type VisibleLoop } from "@/lib/visibleLoop";
 
 /** Clean hand-drawn musical note in warm watercolor-ink tones (no background circle) */
@@ -268,7 +269,7 @@ export default function CornerVinylPlayer({ compact = false }: { compact?: boole
       <audio
         id="ysk-dream-audio"
         ref={audioElRef}
-        src="/dream.m4a"
+        src={song.src}
         loop
         preload="none"
         playsInline

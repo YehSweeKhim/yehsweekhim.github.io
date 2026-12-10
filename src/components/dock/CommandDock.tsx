@@ -137,7 +137,7 @@ export default function CommandDock() {
 
             <div className="flex items-center gap-4 sm:gap-5 pr-6">
               <img
-                src="/avatar-watercolor.jpg"
+                src={profile.avatarSrc}
                 loading="lazy"
                 decoding="async"
                 alt={`Watercolor portrait of ${profile.name}`}

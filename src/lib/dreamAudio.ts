@@ -1,4 +1,5 @@
-// Shared singleton HTML5 Audio controller for "/dream.m4a" ("Dream" — LISA)
+// Shared singleton HTML5 Audio controller for the site's song ("Dream" — LISA)
+import { song } from "@/content/music";
 
 export interface DreamAudioState {
   isPlaying: boolean;
@@ -42,7 +43,7 @@ class DreamAudioController {
       return;
     }
 
-    const el = new Audio("/dream.m4a");
+    const el = new Audio(song.src);
     el.autoplay = true;
     this.attachElement(el);
   }
